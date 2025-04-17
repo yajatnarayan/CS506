@@ -1,0 +1,41 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_DATABASE: practical_db
+      MYSQL_ROOT_PASSWORD:  # TODO Fill this in with your ZCode
+      MYSQL_ROOT_HOST: "%"
+    ports:
+      - # TODO: fill this in
+    volumes:
+      - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    restart: always
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD:  # TODO Fill this in with your ZCode
+    ports:
+      - # TODO: fill this in
+    depends_on:
+      - db
+
+  java_app:
+    restart: always
+    build: .
+    depends_on:
+      - db
+    ports:
+      - # TODO: fill this in
+    environment:
+      DB_HOST: db
+      DB_PORT: # TODO: fill this in
+      DB_NAME: practical_db
+      DB_USER: root
+      DB_PASSWORD:  # TODO Fill this in with your ZCode
+
+volumes:
+  db_data:
